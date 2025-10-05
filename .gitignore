@@ -9,3 +9,6 @@ vendor/
 
 # prevent accidental nested copy
 uav-slam-starter/
+
+# prevent accidental nested copy
+uav-slam-starter/
