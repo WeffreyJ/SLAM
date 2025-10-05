@@ -1,0 +1,23 @@
+# Stereo rig & camera config (example values mirror your MATLAB numbers)
+image:
+  width: 1280
+  height: 720
+  fps: 20
+
+left:
+  fx: 1109.0
+  fy: 1109.0
+  cx: 640.0
+  cy: 360.0
+right:
+  fx: 1109.0
+  fy: 1109.0
+  cx: 640.0
+  cy: 360.0
+
+baseline_m: 0.5
+T_right_left:
+  R: [1.0, 0.0, 0.0,
+      0.0, 1.0, 0.0,
+      0.0, 0.0, 1.0]
+  t: [0.5, 0.0, 0.0]

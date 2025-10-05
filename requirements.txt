@@ -1,0 +1,6 @@
+numpy
+opencv-python
+PyYAML
+matplotlib
+scipy
+transforms3d
