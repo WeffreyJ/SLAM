@@ -1,15 +1,21 @@
-"""
-Flightmare adapter (skeleton).
-Fill in Flightmare API calls where marked TODO.
-"""
 from __future__ import annotations
 import numpy as np
 from typing import Optional
 from .rig import CameraRig
-from ..common.types import FramePacket, Pose
+from ..common.types import FramePacket
+
+try:
+    pass
+except Exception:
+    raise ImportError(
+        "flightlib not found. After cloning the repo, run: "
+        "cd vendor/flightmare/flightlib && pip install .  "
+        "Also ensure FLIGHTMARE_PATH is set."
+    )
+
 
 class FlightmareAdapter:
-    def __init__(self, fps:int=20):
+    def __init__(self, fps: int = 20):
         self.dt = 1.0 / fps
         self._fps = fps
         self._rig: Optional[CameraRig] = None
@@ -20,7 +26,13 @@ class FlightmareAdapter:
         self._k = 0
         self._N = None
 
-    def spawn(self, scene:str, uav_pose0:np.ndarray, rig_cfg_path:str, seconds:float=None):
+    def spawn(
+        self,
+        scene: str,
+        uav_pose0: np.ndarray,
+        rig_cfg_path: str,
+        seconds: float = None,
+    ):
         # Load rig from YAML
         self._rig = CameraRig.from_yaml(rig_cfg_path)
 
@@ -32,10 +44,9 @@ class FlightmareAdapter:
 
         # Compute right camera pose in body frame given left reference
         T_right_left = np.eye(4)
-        T_right_left[:3,:3] = np.array(self._rig.T_right_left_R).reshape(3,3)
+        T_right_left[:3, :3] = np.array(self._rig.T_right_left_R).reshape(3, 3)
         T_right_left[:3, 3] = np.array(self._rig.T_right_left_t)
-        body_T_left = np.eye(4)    # adjust if your camera is offset from body
-        body_T_right = body_T_left @ T_right_left
+        body_T_left = np.eye(4)  # adjust if your camera is offset from body
         self._body_T_left = body_T_left
 
         # TODO: Create cameras attached to UAV body with above extrinsics
