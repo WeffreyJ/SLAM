@@ -1,14 +1,25 @@
+# venv & caches
 .venv/
 __pycache__/
 *.pyc
+*.pyo
+.pytest_cache/
+
+# OS / IDE
 .DS_Store
-.saved_models/
-logs/
-data/
-vendor/
+.vscode/
+.idea/
 
-# prevent accidental nested copy
-uav-slam-starter/
+# Local data & renders
+data/**/*
+!data/assets/
+!data/assets/humanoid.xml
+*.png
+*.jpg
+*.mp4
 
-# prevent accidental nested copy
-uav-slam-starter/
+# MuJoCo cache/build artifacts (if any)
+.mujoco/
+vendor/flightmare/
+vendor/flightmare/
+vendor/flightmare/

@@ -1,0 +1,25 @@
+<mujoco model="rgbd_demo">
+  <compiler angle="degree" coordinate="local"/>
+  <option gravity="0 0 -9.81" timestep="0.002"/>
+  <size nconmax="1000" njmax="5000"/>
+  <visual><map znear="0.05" zfar="50"/></visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.4 0.5" rgb2="0 0 0" width="512" height="512"/>
+    <material name="gray" rgba="0.7 0.7 0.7 1"/>
+  </asset>
+
+  <worldbody>
+    <geom name="floor" type="plane" size="40 40 1" material="gray" rgba="0.8 0.8 0.8 1"/>
+    <body name="torso" pos="0 0 1.2">
+      <freejoint/>
+      <geom type="capsule" size="0.15 0.3" rgba="0.6 0.6 0.6 1"/>
+      <camera name="cam_left"  pos="0.03 0.00 0.10" euler="0 0 0" fovy="60"/>
+      <camera name="cam_right" pos="-0.03 0.00 0.10" euler="0 0 0" fovy="60"/>
+    </body>
+
+    <geom type="box" pos="2 0 0.5"   size="0.3 0.3 0.5" rgba="0.9 0.3 0.3 1"/>
+    <geom type="box" pos="4 1 0.5"   size="0.4 0.4 0.5" rgba="0.3 0.9 0.3 1"/>
+    <geom type="box" pos="6 -1 0.5"  size="0.5 0.5 0.5" rgba="0.3 0.3 0.9 1"/>
+  </worldbody>
+</mujoco>

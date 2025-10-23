@@ -19,6 +19,16 @@ lint:
 test:
 	. $(VENV)/bin/activate; PYTHONPATH=. PYTHONPATH=. PYTHONPATH=. pytest -q tests
 
+env-test:
+	. $(VENV)/bin/activate; PYTHONPATH=. pytest -q tests/test_depth_math.py tests/test_env_plumbing.py
+
+env-demo:
+	. $(VENV)/bin/activate; $(PY) -m uav_slam.sim.mj_humanoid_env
+
+vision:
+	. $(VENV)/bin/activate; export MUJOCO_GL=glfw; \
+	$(PY) -m uav_slam.scripts.view_robot_vision --true-depth --model-path data/assets/humanoid.xml
+
 record:
 	. $(VENV)/bin/activate; MUJOCO_GL=glfw $(PY) -m uav_slam.scripts.record_sequence --adapter mujoco --config configs/rig_city.yaml --out ./data/mj_seq01 --seconds 3 --fps 20
 

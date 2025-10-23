@@ -47,3 +47,8 @@ class CameraRig:
             T_right_left_R=cfg["T_right_left"]["R"],
             T_right_left_t=cfg["T_right_left"]["t"],
         )
+
+
+def load_rig(path: str) -> CameraRig:
+    """Load a stereo camera rig configuration from a YAML file."""
+    return CameraRig.from_yaml(path)
